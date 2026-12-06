@@ -87,11 +87,9 @@ class PostRepositoryManager {
 
   // delete an existing post
   Future<PostResponseEnums> deletePost(int postId) async {
-
     final url = Uri.parse("http://10.0.2.2:8000/post/$postId");
 
     final client = http.Client();
-
 
     final fetchedToken = await tokenStorage.fetchToken();
 
@@ -102,7 +100,6 @@ class PostRepositoryManager {
         "Content-Type": "application/json",
       },
     );
-
 
     if (response.statusCode == 200) {
       return PostResponseEnums.success;
@@ -117,4 +114,5 @@ class PostRepositoryManager {
     }
     return PostResponseEnums.timeOut;
   }
+
 }

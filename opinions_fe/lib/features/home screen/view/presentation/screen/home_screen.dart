@@ -1,3 +1,5 @@
+import "package:opinions/features/home%20screen/view/presentation/widgets/homedash_top_section.dart";
+import "package:opinions/features/home%20screen/view/presentation/widgets/no_search_results.dart";
 import "package:opinions/features/home%20screen/view/presentation/widgets/posts_viewer.dart";
 import "package:flutter_riverpod/flutter_riverpod.dart";
 import "package:opinions/features/home%20screen/view_model/provider/all_posts_provider.dart";
@@ -11,33 +13,37 @@ class HomeScreen extends ConsumerStatefulWidget {
 }
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
-
   late TextEditingController titleController;
   late TextEditingController genreController;
   late TextEditingController contextController;
 
+  // search bar text controller
+  late TextEditingController searchBarController;
 
   @override
-    void initState() {
-      // TODO: implement initState
-      super.initState();
-      Future.microtask((){
-        ref.invalidate(allPostsProvider);
-      });
-      titleController = TextEditingController();
-      contextController = TextEditingController();
-      genreController = TextEditingController();
-    }
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    Future.microtask(() {
+      ref.invalidate(allPostsProvider);
+    });
+    titleController = TextEditingController();
+    contextController = TextEditingController();
+    genreController = TextEditingController();
 
+    searchBarController = TextEditingController();
+  }
 
-    @override
-      void dispose() {
-        // TODO: implement dispose
-        super.dispose();
-        titleController.dispose();
-        contextController.dispose();
-        genreController.dispose();
-      }
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+    titleController.dispose();
+    contextController.dispose();
+    genreController.dispose();
+
+    searchBarController.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -45,23 +51,22 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
     final allPostsNotifier = ref.read(allPostsProvider.notifier);
 
-
     return Scaffold(
       backgroundColor: Colors.transparent,
       extendBody: true,
       body: allPosts.when(
         loading: () => Center(child: CircularProgressIndicator()),
 
-        error: (error, stackTrace) => Center(
-          child: Text(error.toString(), style: TextStyle(color: Colors.white)),
-        ),
+        error: (error, stackTrace) =>
+            Center(
+              child: Text(
+                  error.toString(), style: TextStyle(color: Colors.white)),
+            ),
 
         data: (posts) {
           return RefreshIndicator(
             onRefresh: () async {
-
               await allPostsNotifier.refreshPosts();
-
             },
             child: Container(
               constraints: BoxConstraints.expand(),
@@ -78,54 +83,33 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               ),
               child: LayoutBuilder(
                 builder: (context, constraints) {
+
+                  final maxHeight = constraints.maxHeight;
+                  final maxWidth = constraints.maxWidth;
+
                   return SingleChildScrollView(
-                    child: Padding(
-                      padding: EdgeInsets.fromLTRB(
-                        25,
-                        MediaQuery.of(context).padding.top + 12,
-                        25,
-                        20,
-                      ),
-                      child: Column(
-                        children: [
-                          // header section
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              vertical: 10,
-                              horizontal: 5,
-                            ),
-                            decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: 0.4),
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                            child: Row(
-                              children: [
-                                Icon(Icons.menu),
-                                Align(
-                                  alignment: Alignment.center,
-                                  child: Text(
-                                    "Opinions",
-                                    style: TextStyle(
-                                      color: Colors.deepPurple,
-                                      decoration: TextDecoration.none,
-                                      fontSize: 22,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          // posts
-                          PostsViewer(
+                    child: Column(
+                      children: [
+                        // header section
+                        HomedashTopSection(
+                          searchBarController: searchBarController,
+                        ),
+                        // posts
+                        if (posts.isEmpty)
+                          SizedBox(
+                              height:maxHeight,
+                              child: Center(child: NoSearchResults())),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 25),
+                          child: PostsViewer(
                             posts: posts,
                             parentHeight: constraints.maxHeight,
                             titleController: titleController,
                             contextController: contextController,
                             genreController: genreController,
-
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   );
                 },

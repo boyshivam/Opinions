@@ -2,7 +2,7 @@ import "package:flutter/material.dart";
 import "package:opinions/core/themes/app_colors.dart";
 
 class NoSearchResults extends StatelessWidget {
-  const NoSearchResults({super.key});
+  const NoSearchResults({super.key, });
 
   @override
   Widget build(BuildContext context) {

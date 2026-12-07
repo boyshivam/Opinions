@@ -1,6 +1,7 @@
 import "package:flutter/material.dart";
 import "package:flutter_riverpod/flutter_riverpod.dart";
 import "package:go_router/go_router.dart";
+import "package:opinions/core/themes/app_colors.dart";
 import "package:opinions/features/registration/enums/login_status_enums.dart";
 import "package:opinions/features/registration/view_model/provider/login_provider.dart";
 import "package:opinions/features/registration/view_model/state/login_state.dart";
@@ -94,7 +95,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         body: Container(
           constraints: const BoxConstraints.expand(),
           decoration: const BoxDecoration(
-            gradient: LinearGradient(colors: [Colors.red, Colors.purple]),
+            gradient: LinearGradient(
+              colors: [AppColors.scaffoldBgColor2, AppColors.scaffoldBgColor2],
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+            ),
           ),
           // 1. LayoutBuilder reads the maximum available screen height
           child: LayoutBuilder(

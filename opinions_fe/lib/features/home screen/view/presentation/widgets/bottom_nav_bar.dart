@@ -15,7 +15,7 @@ class BottomNavBar extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
         decoration: BoxDecoration(
-          color: Colors.grey,
+          color: Colors.white.withValues(alpha: 0.5),
           borderRadius: BorderRadius.circular(38)
         ),
         child: Row(

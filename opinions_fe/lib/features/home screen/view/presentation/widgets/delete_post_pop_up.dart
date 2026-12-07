@@ -11,6 +11,8 @@ class DeletePostPopUp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return AlertDialog(
+      elevation: 20,
+      shadowColor: Colors.black,
       title: Center(child: Text("Confirm deletion of post")),
       content: Column(
         mainAxisSize: MainAxisSize.min,

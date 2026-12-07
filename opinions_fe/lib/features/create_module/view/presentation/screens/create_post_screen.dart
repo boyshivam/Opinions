@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:opinions/core/themes/app_colors.dart';
 import 'package:opinions/features/create_module/enums/post_creation_enums.dart';
 import 'package:opinions/features/create_module/view_model/providers/create_post_provider.dart';
 import 'package:opinions/features/home%20screen/models/fetched_post_model.dart';
@@ -83,16 +84,13 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
           );
           break;
 
-
         case PostResponseEnums.unauthorized:
           showDialog(
             context: context,
             builder: (context) {
               return AlertDialog(
                 title: const Text("Error"),
-                content: Text(
-                  "Unauthorized access",
-                ),
+                content: Text("Unauthorized access"),
                 actions: [
                   TextButton(
                     onPressed: () {
@@ -105,7 +103,6 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
             },
           );
           break;
-
 
         case PostResponseEnums.notFound:
           showDialog(
@@ -159,6 +156,7 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
     }));
 
     return Scaffold(
+      backgroundColor: AppColors.scaffoldBgColor1,
       body: LayoutBuilder(
         builder: (context, builder) {
           Widget currentScreen = SingleChildScrollView(

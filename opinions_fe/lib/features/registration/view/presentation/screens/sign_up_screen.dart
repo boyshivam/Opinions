@@ -35,8 +35,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
 
   @override
   Widget build(BuildContext context) {
-
-    ref.listen<LoginState>(loginProvider, (previous, next){
+    ref.listen<LoginState>(loginProvider, (previous, next) {
       switch (next.signUpState) {
         case (UserCreationEnums.success):
           context.go(AppRoutes.loginScreen);
@@ -67,7 +66,9 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
             builder: (context) {
               return AlertDialog(
                 title: const Text("Error"),
-                content: const Text("User could not be registered, try again later"),
+                content: const Text(
+                  "User could not be registered, try again later",
+                ),
                 actions: [
                   TextButton(
                     onPressed: () {
@@ -80,11 +81,9 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
             },
           );
 
-
         default:
           break;
       }
-
     });
 
     return GestureDetector(

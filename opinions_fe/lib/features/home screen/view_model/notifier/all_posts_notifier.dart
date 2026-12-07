@@ -16,8 +16,6 @@ class AllPostsNotifier extends AsyncNotifier<List<FetchedPostModel>> {
   }
 
   Future<void> refreshPosts() async {
-    state = const AsyncLoading();
-
     state = await AsyncValue.guard(() {
       final allPostsRepository = ref.read(allPostsRepositoryProvider);
       return allPostsRepository.fetchAllPosts();
@@ -33,9 +31,6 @@ class AllPostsNotifier extends AsyncNotifier<List<FetchedPostModel>> {
     final apiRepository = ref.read(allPostsRepositoryProvider);
 
     state = await AsyncValue.guard(() async {
-
-      // empty search query means fetch all posts
-
 
       return await apiRepository.searchPost(query);
     });
